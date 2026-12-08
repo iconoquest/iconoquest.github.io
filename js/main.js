@@ -75,11 +75,12 @@ function goNext(id) {
 
 async function submitAndGo(id, team, activity, question, answer) {
   const button = $("send");
-  if (button) button.disabled = true;
+  const original = button?.textContent;
+  if (button) { button.disabled = true; button.textContent = "Αποθήκευση…"; button.setAttribute("aria-busy","true"); }
   try {
     if (!(await saveRecord(team, activity, question, answer))) return toast("Η απάντηση δεν αποθηκεύτηκε. Δοκιμάστε ξανά.", "bad");
     markDone(id); goNext(id);
-  } finally { if (button) button.disabled = false; }
+  } finally { if (button) { button.disabled = false; button.textContent = original; button.removeAttribute("aria-busy"); } }
 }
 
 function paintGroupNote() {
@@ -93,13 +94,20 @@ function renderHome() {
   if (line) line.textContent = groupLabel() || "Στο 1ο στάδιο δηλώνετε την ομάδα σας. Ισχύει για όλα τα επόμενα.";
   const box = $("cards");
   if (!box) return;
+  const completed = STAGES.filter(s => run.done.includes(s.id)).length;
+  const next = STAGES.find(s => !run.done.includes(s.id) && isUnlocked(s.id));
+  if ($("questProgress")) { $("questProgress").max = STAGES.length; $("questProgress").value = completed; }
+  if ($("progressLabel")) $("progressLabel").textContent = `${completed} από ${STAGES.length} δραστηριότητες ολοκληρώθηκαν`;
+  if ($("resumeQuest")) { $("resumeQuest").href = next ? `${root}${next.dir}/index.html` : `${root}teliki/index.html`; $("resumeQuest").textContent = completed === STAGES.length ? "Επανάληψη τελικής αποστολής →" : completed ? "Συνέχεια αποστολής →" : "Έναρξη αποστολής →"; }
   box.innerHTML = STAGES.map((s) => {
     const locked = !isUnlocked(s.id);
     const done = run.done.includes(s.id);
     const href = locked ? "#" : `${root}${s.dir}/index.html`;
-    return `<a class="card${locked ? " is-locked" : ""}${done ? " is-done" : ""}" href="${href}" ${locked ? 'aria-disabled="true"' : ""}>
+    const current = next?.id === s.id;
+    return `<a class="card${locked ? " is-locked" : ""}${done ? " is-done" : ""}${current ? " is-current" : ""}" href="${href}" ${locked ? 'aria-disabled="true" tabindex="-1"' : ""}>
       <span class="tag">${s.tag}</span>
       <span class="t">${s.title}<span class="d">${locked ? "Κλειδωμένο — ολοκληρώστε το προηγούμενο στάδιο" : s.blurb}</span></span>
+      <span class="stage-state">${done ? "✓ Ολοκληρώθηκε" : locked ? "Κλειδωμένο" : "Έναρξη →"}</span>
     </a>`;
   }).join("");
   box.onclick = (e) => {
@@ -126,7 +134,7 @@ function bindEisagogi() {
   const tabs = document.querySelectorAll("[data-team]");
   const note = $("groupNote");
   const paint = () => {
-    tabs.forEach((b) => b.classList.toggle("on", b.dataset.team === run.group));
+    tabs.forEach((b) => { const selected = b.dataset.team === run.group; b.classList.toggle("on", selected); b.setAttribute("aria-pressed", String(selected)); });
     if (note) note.textContent = run.group ? `${TEAMS[run.group].name} — ισχύει για όλα τα στάδια.` : "Η επιλογή γίνεται μία φορά, εδώ.";
   };
   tabs.forEach((b) => b.addEventListener("click", () => { setGroup(b.dataset.team); paint(); }));
@@ -382,6 +390,9 @@ function bindSettings() {
 }
 
 applySettings();
+const mainRegion = document.querySelector("main");
+if (mainRegion && !document.querySelector(".skip-link")) { const skip = document.createElement("a"); mainRegion.id ||= "main-content"; skip.className = "skip-link"; skip.href = "#" + mainRegion.id; skip.textContent = "Μετάβαση στο περιεχόμενο"; document.body.prepend(skip); }
+for (const link of document.querySelectorAll(".menu a")) { if (new URL(link.href).pathname.replace(/index\.html$/, "") === location.pathname.replace(/index\.html$/, "")) link.setAttribute("aria-current","page"); }
 if (!guard()) {
   /* locked page */
 } else if (page === "home") renderHome();
