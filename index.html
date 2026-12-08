@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body data-page="home" data-root="">
+<a class="skip-link" href="#main-content">Μετάβαση στο περιεχόμενο</a>
 <div class="app">
   <header>
     <a class="brand" href="index.html">
@@ -20,19 +21,22 @@
     </nav>
   </header>
   
-  <section class="hero">
+  <main id="main-content"><section class="hero">
     <div class="question">
-      <small>Κεντρικό Ερώτημα</small>
+      <small>Βυζάντιο · 8ος–9ος αιώνας</small>
       <h2>Γιατί μια εικόνα έγινε αντικείμενο τόσο μεγάλης θεολογικής και ιστορικής διαμάχης στη Βυζαντινή Αυτοκρατορία;</h2>
+      <p class="intro">Παρατήρησε, ερεύνησε και αποκωδικοποίησε τη μυστική ιστορία των εικόνων.</p>
+      <a class="btn primary" id="resumeQuest" href="eisagogi/index.html">Έναρξη αποστολής →</a>
     </div>
-    <div class="frame"><img src="arxeio/eikona.png" alt="Βυζαντινή εικόνα από το αρχείο πηγών" style="max-width:100%;max-height:340px;object-fit:contain"></div>
+    <figure class="frame"><img src="arxeio/eikona.png" alt="Βυζαντινή εικόνα από το αρχείο πηγών" ><figcaption>Από το ψηφιακό αρχείο της αποστολής</figcaption></figure>
   </section>
   <div class="sheet">
     <p class="sec-note"><a href="arxeio/index.html">Αρχείο πηγών</a> — ανοιχτό όποτε το χρειάζεστε. Η πρόοδος των σταδίων μένει ως έχει.</p>
     <h2 class="sec-title">Στάδια της αποστολής</h2>
     <p id="groupLine" class="sec-note"></p>
-    <nav class="grid" id="cards"></nav>
+    <div class="progress-summary"><span id="progressLabel"></span><progress id="questProgress" aria-label="Πρόοδος αποστολής" value="0" max="6"></progress></div><nav class="grid" id="cards" aria-label="Στάδια αποστολής"></nav>
   </div>
+  </main>
   <footer>ICONOQUEST AI · Εκπαιδευτική εφαρμογή για το μάθημα της Εικονομαχίας</footer>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
