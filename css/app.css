@@ -201,3 +201,6 @@ footer{margin:0 var(--pad);padding:22px 0;background:transparent}
 @media(max-width:380px){.card{grid-template-columns:48px minmax(0,1fr)}.card .stage-state{grid-column:2;text-align:left}.menu .btn{font-size:.75rem}.question{padding:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 [data-motion=off] *,[data-motion=off] *::before,[data-motion=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* Refinement: stable action geometry and readable narrow layouts */
+body[data-page=home] main{flex:1;min-width:0}.hero .intro{overflow-wrap:anywhere}.btn.primary{min-width:min(100%,180px)}.card.is-current{border-width:1px;box-shadow:inset 0 0 0 1px var(--accent)}.card .tag{font-variant-numeric:tabular-nums}.menu a.btn:focus-visible{outline-offset:2px}.toast{max-width:calc(100vw - 2 * var(--pad))}.source img{max-width:100%}.museum-grid figure{min-width:0}.q-meta{flex-wrap:wrap}@media(max-width:600px){.hero .btn{width:100%}.progress-summary progress{max-width:none;flex-basis:100%}.row>.bar{width:100%}.row>.bar>.btn{flex:1}.entry .h{display:block}.entry .h span{display:block}.museum-viewport{height:240px}}
