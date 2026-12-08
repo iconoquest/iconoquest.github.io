@@ -1,10 +1,10 @@
 var STAGES = [
   { id: "stage1", dir: "eisagogi", tag: "1ο Στάδιο", title: "Εισαγωγή", blurb: "Παρατήρηση και πρώτες υποθέσεις" },
-  { id: "chronologio", dir: "chronologio", tag: "2ο Στάδιο", title: "Χρονολόγιο", blurb: "Τα γεγονότα στη σωστή σειρά" },
-  { id: "piges", dir: "piges", tag: "3ο Στάδιο", title: "Ιστορικές Πηγές", blurb: "Έρευνα ανά ομάδα" },
-  { id: "decode", dir: "decode", tag: "4ο Στάδιο", title: "Decode the Icon", blurb: "Συμβολισμοί και μήνυμα" },
-  { id: "challenge", dir: "quiz", tag: "5ο Στάδιο", title: "Quiz Εικονομαχίας", blurb: "Έλεγξε τις γνώσεις σου" },
-  { id: "stage6", dir: "teliki", tag: "6ο Στάδιο", title: "Τελική Αποστολή", blurb: "Exit ticket αξιολόγησης" },
+  { id: "chronologio", dir: "chronologio", tag: "3ο Στάδιο", title: "Χρονολόγιο", blurb: "Τα γεγονότα στη σωστή σειρά" },
+  { id: "piges", dir: "piges", tag: "4ο Στάδιο", title: "Ιστορικές Πηγές", blurb: "Έρευνα ανά ομάδα" },
+  { id: "decode", dir: "decode", tag: "5ο Στάδιο", title: "Decode the Icon", blurb: "Συμβολισμοί και μήνυμα" },
+  { id: "challenge", dir: "quiz", tag: "6ο Στάδιο", title: "Quiz Εικονομαχίας", blurb: "Έλεγξε τις γνώσεις σου" },
+  { id: "stage6", dir: "teliki", tag: "7ο Στάδιο", title: "Τελική Αποστολή", blurb: "Exit ticket αξιολόγησης" },
 ];
 
 var TEAMS = {
