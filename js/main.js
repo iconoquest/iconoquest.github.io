@@ -74,9 +74,12 @@ function goNext(id) {
 }
 
 async function submitAndGo(id, team, activity, question, answer) {
-  markDone(id);
-  await saveRecord(team, activity, question, answer);
-  goNext(id);
+  const button = $("send");
+  if (button) button.disabled = true;
+  try {
+    if (!(await saveRecord(team, activity, question, answer))) return toast("Η απάντηση δεν αποθηκεύτηκε. Δοκιμάστε ξανά.", "bad");
+    markDone(id); goNext(id);
+  } finally { if (button) button.disabled = false; }
 }
 
 function paintGroupNote() {
@@ -255,7 +258,7 @@ function bindQuiz() {
 
   send.addEventListener("click", () => {
     if (idx < 0 && !picks.length) {
-      if (!$("qName").value.trim()) return toast("Συμπληρώστε το όνομά σας.", "bad");
+      if (!$("qName").value.trim()) return toast("Συμπληρώστε τον ανώνυμο κωδικό σας.", "bad");
       $("qName").readOnly = true;
       show(0);
       return;
