@@ -1,1 +1,2 @@
-import {defineConfig} from 'vite'; import {resolve} from 'node:path'; import {cpSync} from 'node:fs'; export default defineConfig({base:'./',plugins:[{name:'museum-art',closeBundle(){cpSync(resolve('../arxeio/eikona.png'),resolve('dist/eikona.png'));}}],server:{fs:{allow:['..']}}});
+import {defineConfig} from 'vite';
+export default defineConfig({base:'./',server:{fs:{allow:['..']}}});
